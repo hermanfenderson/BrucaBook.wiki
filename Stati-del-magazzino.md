@@ -5,10 +5,14 @@ Una resa cliente è gestita logicamente a tutti gli effetti come un nuovo libro 
 Stando cosi' le cose... un libro passa un numero finito di stati.
 - Viene ordinato da un cliente
 - Viene ordinato al fornitore
-- Entra materialmente in magazzino come esito: 
-A. di una bolla di consegna (ha un prezzo di acquisto)
-B. di un reso cliente (ha come prezzo di acquisto il valore rimborsato al cliente)
-C. di una rettifica inventariale (e' comparso magicamente.. è acquistato a zero o al prezzo di listino [da definire])
+- Entra materialmente in magazzino come esito:  
+ 
+A. di una bolla di consegna (ha un prezzo di acquisto)  
+
+B. di un reso cliente (ha come prezzo di acquisto il valore rimborsato al cliente)  
+
+C. di una rettifica inventariale (e' comparso magicamente.. è acquistato a zero o al prezzo di listino [da definire])  
+
 - Esce materialmente dal magazzino come esito
 A. di una vendita (al prezzo di vendita)
 B. di una resa (al prezzo rimborsato con la resa)
