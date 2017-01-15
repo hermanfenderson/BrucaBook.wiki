@@ -21,20 +21,21 @@ Pertanto una riga "oggetto" attraverserà un massimo di 4 stati.  Al massimo due
 In generale avrò quindi una struttura del tipo EAN -> Oggetto -> DatiOggetto, stati (che contiene un array con tutti gli stati in cui è passato l'oggetto compresa per ultima una copia dello stato attuale). In DatiOggetto ho tutte le info che mi interessano. Nota come parlo di ingressi e uscite per maggiore flessibilità nei report
 
 Info interessanti:  
+Stati con segno +   
 Stato BOLLA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'BOLLA'  
 Stato: RESO_CLIENTE: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'RESO_CLIENTE'  
 Stato: RETTIFICA_IN: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'RETTIFICA_IN'  
 
+Stati con segno -   
 Stato VENDITA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita     
 Stato RESA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita  
 Stato RETTIFICA_OUT: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita     
 
 
-
-
 In situazioni "normali" vendo un libro solo se lo ho a magazzino. Questa cosa però può avere eccezioni...   
 In particolare... se vendo un libro prima di caricare la sua bolla e se vendo un libro che sia in magazzino senza che il software abbia registrato la sua presenza (errore materiale). Per gestire questi casi ho introdotto il concetto di "orfano".  
 Un oggetto "orfano" ha uno stato di ingresso in libreria "fantasma". Questa situazione verrà sanata alla prima bolla o per rettifica inventariale. 
+Quando la situazione si sana andrò a correggere la riga in stato 'ORFANO' senza cambiare la sequenza dell'evento e neanche il suo timestamp e la sua data di riferimento. La correzione è puramente tecnica e la situazione a magazzino deve essere quella dello stato successivo. _Su questa cosa devo riflettere ancora un po'. _
 
 Dovrò gestire nei report di magazzino e altrove l'avviso che ci sono libri "orfani".  
 
