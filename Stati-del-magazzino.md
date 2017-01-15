@@ -21,13 +21,13 @@ Pertanto una riga "oggetto" attraverserà un massimo di 4 stati.  Al massimo due
 In generale avrò quindi una struttura del tipo EAN -> Oggetto -> DatiOggetto, stati (che contiene un array con tutti gli stati in cui è passato l'oggetto compresa per ultima una copia dello stato attuale). In DatiOggetto ho tutte le info che mi interessano. Nota come parlo di ingressi e uscite per maggiore flessibilità nei report
 
 Info interessanti:  
-Stato BOLLA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'BOLLA'
-Stato: RESO_CLIENTE: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'RESO_CLIENTE'
-Stato: RETTIFICA_IN: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'RETTIFICA_IN'
+Stato BOLLA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'BOLLA'  
+Stato: RESO_CLIENTE: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'RESO_CLIENTE'  
+Stato: RETTIFICA_IN: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'RETTIFICA_IN'  
 
 Stato VENDITA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita     
 Stato RESA: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita  
-Stato RETTIFICA_OUT: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita  
+Stato RETTIFICA_OUT: DataIngresso, TimestampAcquisto, PrezzoIngresso, RiferimentoDocIngresso, TipoIngresso 'TBD', DataUscita, TimestampUscita, PrezzoUscita, RiferimentoDocUscita     
 
 
 
