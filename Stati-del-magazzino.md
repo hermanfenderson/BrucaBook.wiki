@@ -52,16 +52,18 @@ Dovrò gestire nei report di magazzino e altrove l'avviso che ci sono libri "orf
 Inoltre quando entra un libro in corrispondenza a un ordine cliente devo triggerare qualcosa.   
 
 In generale quindi...
-Inserimenti. In generale faccio update dello stato e copio nello storico stati...
-1. Ordine cliente... lo carico creando un oggetto nuovo... vuoto (se lo avessi in magazzino...lo darei direttamente al cliente senza ordinarlo). Se ho un ordine fornitore pendente lo appendo li'... devo gestire il caso che l'ordine fornitore non sia legato già a un ordine cliente.
-2. Ordine fornitore...idem. Oggetto nuovo o appeso a ordine cliente se pendente. 
-3. Azione con segno + cerco un orfano e lo sano. Se non lo trovo cerco un ordine cliente pendente. Se non lo trovo cerco un ordine pendente. Se non lo trovo carico come riga nuova. In tutti i casi meno orfano incremento il magazzino.  
+Inserimenti. In generale faccio update dello stato e copio nello storico stati...  
+1. Ordine cliente... lo carico creando un oggetto nuovo... vuoto (se lo avessi in magazzino...lo darei direttamente al cliente senza ordinarlo). Se ho un ordine fornitore pendente lo appendo li'... devo gestire il caso che l'ordine fornitore non sia legato già a un ordine cliente.  
+2. Ordine fornitore...idem. Oggetto nuovo o appeso a ordine cliente se pendente.   
+3. Azione con segno + cerco un orfano e lo sano. Se non lo trovo cerco un ordine cliente pendente. Se non lo trovo cerco un ordine pendente. Se non lo trovo carico come riga nuova. In tutti i casi meno orfano incremento il magazzino.   
 4. Azione con segno - Cerco un oggetto a magazzino. Se lo trovo, appendo e decremento il magazzino. Se non lo trovo creo un orfano e poi carico la riga.   
 
 Cancellazioni. Per tutte devo ripristinare lo stato precedente o cancellare l'oggetto se non ce ne sono altri.  
-1. Ordine cliente e fornitore... cancello e basta.
-2. Azione con segno + se ci sono righe con segno - genero un orfano. Se ci sono ordini cliente o fornitore... gestisco eventuali notifiche...
-3. Azioni con segno - . Elimino e ripristino lo stato precedente. Se lo stato precedente era "orfano" cancello anche questo.   
+1. Ordine cliente e fornitore... cancello e basta.  
+2. Azione con segno + se ci sono righe con segno - genero un orfano. Se ci sono ordini cliente o fornitore... gestisco eventuali notifiche...  
+3. Azioni con segno - . Elimino e ripristino lo stato precedente. Se lo stato precedente era "orfano" cancello anche questo.    
+
+
 
 
  
