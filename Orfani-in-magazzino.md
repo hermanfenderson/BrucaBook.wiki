@@ -24,8 +24,11 @@ Elemento aperto la determinazione del valore del magazzino. Criterio di magazzin
 
 
 Codice 1
+
 Item_Ingresso Rif_Bolla Prezzo 1 timestamp_ingresso timestamp_uscita [viene aggiornato al momento di una uscita]
+
 Item_Ingresso  Rif_Bolla Prezzo 2
+
 Item_Ingresso  Rif_Bolla Prezzo 3
 
 
