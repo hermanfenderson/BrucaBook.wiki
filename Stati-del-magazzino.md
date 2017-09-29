@@ -1,3 +1,8 @@
+STALE! 
+Da aggiornare dopo aver fatto riflessioni...sulla gestione degli orfani. 
+In generale devo gestire un log di magazzino... e generare il magazzino per calcolo del log... a un dato timestamp.
+
+
 A magazzino ho tante righe per quanti sono gli EAN.
 Dentro EAN genero una riga per ogni oggetto fisico che entra o esce in libreria. 
 Il libro che esce dalla libreria... si smaterializza. Questo vuol dire che un libro può entrare una sola volta e uscire una sola volta in libreria. 
