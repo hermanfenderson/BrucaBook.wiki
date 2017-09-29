@@ -1,7 +1,39 @@
+In generale devo gestire un log di magazzino... e generare il magazzino per calcolo del log... a un dato timestamp.
+Potrei ragionare così...
+Criterio 1... solo FIFO. Non mi serve gestire l'associazione tra singolo oggetto e gli eventi ad esso associati. Quindi non mi serve associare l'esito di un cambio di stato a un registro ingresso/uscita (così consento di aggiornare il magazzino esclusivamente server-side).
+A questo punto è solo un tema di comodità espressiva. Probabilmente mi conviene unire i vari concetti... come righe statiche legate agli oggetti (oggettiMagazzino)... righe che determinano il modo in cui si modificano nel tempo (logOggettiMagazzino).... e il riepilogo del magazzino (che potrebbe essere semplicemente la testata di oggetti).
+
+Vediamo un po'...
+
+1. logOggettiMagazzino (responsabile solo di creare un oggetto e lavora per differenze)
+Ogni modifica su un oggetto viene tracciata... 
+2. oggettiMagazzino (contiene oggetti piatti con un massimo di 2 stati... ordiniCliente e ordiniFornitore li metto su tabelle diverse eventualmente metterò un trigger che a ingresso di oggetto in magazzino verifica se c'e' un ordineFornitore e segna che il libro è arrivato o un ordine cliente e segna che deve essere consegnato. Credo questa soluzione sia migliore. A questo punto oggettiMagazzino dovrebbe tracciare...per ogni oggetto...
+- idOggetto
+- inMagazzino
+- orfano
+- docIngresso
+- docUscita
+- timestampIngresso
+- timestampUscita
+- prezzoIngresso
+- prezzoUscita
+
+Vediamo i casi...
+1. Entra bolla 
+Verifico se ho orfani per quell'EAN.
+No:
+LogOggettiMagazzino
+- crea oggetto, timestamp = docBolla
+- aggiungi a oggetto creato idOggetto, inMagazzino, docIngresso, timeStampIngresso, prezzoIngresso.
+OggettiMagazzino
+crea oggetto: timeStamp = docBolla, inMagazzino, docIngresso, timeStampIngresso, prezzoIngresso...
+OK mi sto incasinando.
+
+ 
+
+
 STALE! 
 Da aggiornare dopo aver fatto riflessioni...sulla gestione degli orfani. 
-In generale devo gestire un log di magazzino... e generare il magazzino per calcolo del log... a un dato timestamp.
-
 
 A magazzino ho tante righe per quanti sono gli EAN.
 Dentro EAN genero una riga per ogni oggetto fisico che entra o esce in libreria. 
