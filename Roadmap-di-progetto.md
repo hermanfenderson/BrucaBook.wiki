@@ -6,6 +6,6 @@ Vari bug fixing, cambio esperienza utente, reset password e password dimenticata
 ## Versione 0.4.x inventario (grafica grezza)
 ## Versione 0.6.x Resi
 ## Versione 0.8.x gestione immagini e ripulitura grafica
-## Versione 1.0.x Utilizzabile (con limitazioni) in libreria...(non più pre-release)
+## Versione 1.0.x Utilizzabile (con limitazioni) in libreria...(non più pre-release). Alcune info statistiche...
 ## Versione 1.2.x Warehouse
 
